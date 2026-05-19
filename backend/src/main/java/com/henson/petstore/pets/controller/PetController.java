@@ -60,7 +60,7 @@ public class PetController {
      * @return 200 OK with full pet details, or 404 Not Found if pet does not exist
      */
     @GetMapping("/{id}")
-    public ResponseEntity<?> getPetById(@PathVariable Long id) {
+    public ResponseEntity<?> getPetById(@PathVariable Integer id) {
         PetDetailResponse pet = petService.getPetDetailById(id);
         if (pet == null) {
             return ResponseEntity.notFound().build();

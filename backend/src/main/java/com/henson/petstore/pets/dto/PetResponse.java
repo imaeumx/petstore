@@ -11,7 +11,7 @@ import com.henson.petstore.shared.model.Pet;
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class PetResponse {
-    private Long id;
+    private Integer id;
     private String name;
     private String type;
     private String summary;
@@ -32,11 +32,11 @@ public class PetResponse {
     }
 
     // Getters and Setters
-    public Long getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 

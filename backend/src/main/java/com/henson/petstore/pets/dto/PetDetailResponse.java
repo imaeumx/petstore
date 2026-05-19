@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class PetDetailResponse {
-    private Long id;
+    private Integer id;
     private String name;
     private String type;
     private String summary;
@@ -35,11 +35,11 @@ public class PetDetailResponse {
     }
 
     // Getters and Setters
-    public Long getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 

@@ -14,7 +14,7 @@ import java.util.List;
  * Supports finding all pets or filtering by pet type.
  */
 @Repository
-public interface PetRepository extends JpaRepository<Pet, Long> {
+public interface PetRepository extends JpaRepository<Pet, Integer> {
 
     /**
      * Find all pets by their type

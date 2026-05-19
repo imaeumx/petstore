@@ -54,7 +54,7 @@ public class PetService {
      * @param id the pet ID
      * @return the pet as PetResponse DTO, or null if not found
      */
-    public PetResponse getPetById(Long id) {
+    public PetResponse getPetById(Integer id) {
         return petRepository.findById(id)
                 .map(PetResponse::new)
                 .orElse(null);
@@ -65,7 +65,7 @@ public class PetService {
      * @param id the pet ID
      * @return the pet with full details as PetDetailResponse DTO, or null if not found
      */
-    public PetDetailResponse getPetDetailById(Long id) {
+    public PetDetailResponse getPetDetailById(Integer id) {
         return petRepository.findById(id)
                 .map(PetDetailResponse::new)
                 .orElse(null);
