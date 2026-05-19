@@ -5,7 +5,12 @@
  * Base URL: /henson/api/v1
  */
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/henson/api/v1'
+const API_PATH = '/henson/api/v1'
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL || API_PATH
+const normalizedApiBaseUrl = configuredApiBaseUrl.replace(/\/$/, '')
+const API_BASE_URL = normalizedApiBaseUrl.endsWith(API_PATH)
+  ? normalizedApiBaseUrl
+  : `${normalizedApiBaseUrl}${API_PATH}`
 
 export interface Pet {
   id: number

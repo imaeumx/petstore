@@ -21,10 +21,6 @@ WORKDIR /app
 # Copy built JAR from builder stage
 COPY --from=builder /app/target/*.jar app.jar
 
-# Health check
-HEALTHCHECK --interval=30s --timeout=3s --start-period=40s --retries=3 \
-  CMD java -cp app.jar org.springframework.boot.loader.JarLauncher --health || exit 1
-
 # Expose port
 EXPOSE 8080
 

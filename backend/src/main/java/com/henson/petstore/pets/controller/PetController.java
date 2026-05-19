@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.*;
  */
 @RestController
 @RequestMapping("/henson/api/v1/pets")
-@CrossOrigin(origins = "*", maxAge = 3600)
 public class PetController {
 
     private final PetService petService;
