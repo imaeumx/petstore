@@ -38,7 +38,6 @@ services:
 
   - type: web
     name: petstore-web
-    plan: free
     env: static
     rootDir: frontend
     buildCommand: npm ci && npm run build
