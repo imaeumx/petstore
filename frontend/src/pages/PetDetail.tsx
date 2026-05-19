@@ -14,6 +14,7 @@ import {
 } from '@mui/material'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import { getPetById, PetDetail as PetDetailType } from '../services/petService'
+import { fallbackPetImage, formatPetType, getPetImage } from '../utils/petImages'
 
 /**
  * PetDetail Page Component
@@ -70,7 +71,7 @@ export default function PetDetail() {
     return (
       <Container maxWidth="md">
         <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '60vh' }}>
-          <CircularProgress />
+          <CircularProgress sx={{ color: '#2563eb' }} />
         </Box>
       </Container>
     )
@@ -81,9 +82,16 @@ export default function PetDetail() {
       <Container maxWidth="md">
         <Box sx={{ mt: 3 }}>
           <Button
+            disableRipple
             startIcon={<ArrowBackIcon />}
             onClick={handleBack}
-            sx={{ mb: 2 }}
+            sx={{
+              mb: 2,
+              color: '#334155',
+              fontWeight: 800,
+              textTransform: 'none',
+              '&:hover': { backgroundColor: 'transparent', color: '#2563eb' },
+            }}
           >
             Back to Catalog
           </Button>
@@ -96,70 +104,113 @@ export default function PetDetail() {
   }
 
   return (
-    <Container maxWidth="md">
-      <Box sx={{ py: 2 }}>
-        {/* Back Button */}
+    <Container maxWidth="lg">
+      <Box sx={{ py: { xs: 1, md: 2 } }}>
         <Button
+          disableRipple
           startIcon={<ArrowBackIcon />}
           onClick={handleBack}
-          sx={{ mb: 3 }}
+          sx={{
+            mb: 2.5,
+            color: '#334155',
+            fontWeight: 800,
+            textTransform: 'none',
+            '&:hover': { backgroundColor: 'transparent', color: '#2563eb' },
+          }}
         >
           Back to Catalog
         </Button>
 
-        {/* Pet Card */}
-        <Card>
-          {/* Pet Image */}
-          {pet.image_url && (
+        <Card
+          elevation={0}
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
+            overflow: 'hidden',
+            border: '1px solid #dbe3ef',
+            borderRadius: 2,
+            backgroundColor: '#ffffff',
+            boxShadow: '0 14px 32px rgba(15, 23, 42, 0.08)',
+          }}
+        >
+          <Box sx={{ backgroundColor: '#e8eef7' }}>
             <CardMedia
               component="img"
-              image={pet.image_url}
+              image={getPetImage(pet)}
               alt={pet.name}
-              sx={{ height: 400, objectFit: 'cover' }}
+              onError={(event) => {
+                event.currentTarget.onerror = null
+                event.currentTarget.src = fallbackPetImage
+              }}
+              sx={{
+                width: '100%',
+                height: '100%',
+                minHeight: { xs: 280, md: 520 },
+                objectFit: 'cover',
+              }}
             />
-          )}
+          </Box>
 
-          <CardContent>
-            {/* Pet Name and Type Badge */}
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2 }}>
-              <Typography variant="h3" component="h1" sx={{ flex: 1 }}>
-                {pet.name}
-              </Typography>
+          <CardContent sx={{ p: { xs: 3, md: 4 } }}>
+            <Box sx={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 2, mb: 3 }}>
+              <Box>
+                <Typography
+                  variant="h3"
+                  component="h1"
+                  sx={{
+                    color: '#111827',
+                    fontSize: { xs: '2rem', md: '2.75rem' },
+                    fontWeight: 900,
+                    lineHeight: 1,
+                  }}
+                >
+                  {pet.name}
+                </Typography>
+                <Typography variant="body1" sx={{ color: '#2563eb', mt: 1, fontWeight: 800 }}>
+                  {formatPetType(pet.type)}
+                </Typography>
+              </Box>
+
               <Chip
-                label={pet.type}
-                color="primary"
+                label="Available"
                 size="medium"
-                sx={{ fontSize: '1rem', py: 3 }}
+                sx={{
+                  color: '#065f46',
+                  backgroundColor: '#ecfdf5',
+                  border: '1px solid rgba(16, 185, 129, 0.35)',
+                  fontWeight: 800,
+                }}
               />
             </Box>
 
-            {/* Summary */}
             {pet.summary && (
               <Typography
                 variant="h6"
-                color="text.secondary"
-                sx={{ mb: 3, fontStyle: 'italic' }}
+                sx={{
+                  mb: 3,
+                  color: '#475569',
+                  lineHeight: 1.55,
+                  fontWeight: 600,
+                }}
               >
                 {pet.summary}
               </Typography>
             )}
 
-            {/* Description */}
             {pet.description && (
-              <Box sx={{ mb: 3 }}>
-                <Typography variant="h6" sx={{ mb: 1, fontWeight: 'bold' }}>
+              <Box sx={{ mb: 3, p: 2.5, borderRadius: 1.5, backgroundColor: '#f8fafc', border: '1px solid #e2e8f0' }}>
+                <Typography variant="h6" sx={{ mb: 1, color: '#111827', fontWeight: 900 }}>
                   About
                 </Typography>
-                <Typography variant="body1" paragraph>
+                <Typography variant="body1" sx={{ color: '#475569', lineHeight: 1.7 }}>
                   {pet.description}
                 </Typography>
               </Box>
             )}
 
-            {/* Metadata */}
             {pet.created_at && (
-              <Box sx={{ mt: 4, pt: 2, borderTop: '1px solid #eee' }}>
-                <Typography variant="caption" color="text.secondary">
+              <Box sx={{ mt: 4, pt: 2, borderTop: '1px solid #e2e8f0' }}>
+                <Typography variant="caption" sx={{ color: '#64748b', fontWeight: 700 }}>
                   Added {new Date(pet.created_at).toLocaleDateString()}
                 </Typography>
               </Box>

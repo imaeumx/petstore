@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Box, CircularProgress, Typography, Alert } from '@mui/material'
+import { Box, CircularProgress, Alert } from '@mui/material'
 import { getAllPets, Pet } from '../services/petService'
 import CatalogList from '../components/CatalogList'
 import PetTypeFilter from '../components/PetTypeFilter'
@@ -48,11 +48,6 @@ export default function PetBrowse() {
 
   return (
     <Box>
-      <Typography variant="h4" gutterBottom sx={{ mb: 3, fontWeight: 'bold' }}>
-        Pet Catalog
-      </Typography>
-
-      {/* Type Filter */}
       <PetTypeFilter
         selectedType={selectedType}
         onTypeChange={handleTypeChange}
@@ -61,8 +56,17 @@ export default function PetBrowse() {
 
       {/* Loading State */}
       {loading ? (
-        <Box sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
-          <CircularProgress />
+        <Box
+          sx={{
+            display: 'flex',
+            justifyContent: 'center',
+            py: 8,
+            border: '1px solid #dbe3ef',
+            borderRadius: 2,
+            backgroundColor: '#ffffff',
+          }}
+        >
+          <CircularProgress sx={{ color: '#2563eb' }} />
         </Box>
       ) : error ? (
         /* Error State */

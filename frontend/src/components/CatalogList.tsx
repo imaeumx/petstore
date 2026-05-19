@@ -1,5 +1,5 @@
 import React from 'react'
-import { Box, Grid, Typography } from '@mui/material'
+import { Box, Grid, Paper, Typography } from '@mui/material'
 import { Pet } from '../services/petService'
 import PetCard from './PetCard'
 
@@ -18,19 +18,29 @@ interface CatalogListProps {
 export default function CatalogList({ pets, selectedType }: CatalogListProps) {
   if (pets.length === 0) {
     return (
-      <Box sx={{ textAlign: 'center', py: 8 }}>
+      <Paper
+        elevation={0}
+        sx={{
+          textAlign: 'center',
+          py: 8,
+          px: 3,
+          border: '1px solid #dbe3ef',
+          borderRadius: 2,
+          backgroundColor: '#ffffff',
+        }}
+      >
         {selectedType ? (
-          <Typography variant="h6" color="text.secondary">
+          <Typography variant="h6" sx={{ color: '#475569', fontWeight: 700 }}>
             No pets found for type &quot;{selectedType}&quot;.
             <br />
             Try selecting a different type or view all pets.
           </Typography>
         ) : (
-          <Typography variant="h6" color="text.secondary">
+          <Typography variant="h6" sx={{ color: '#475569', fontWeight: 700 }}>
             No pets available in the catalog.
           </Typography>
         )}
-      </Box>
+      </Paper>
     )
   }
 
