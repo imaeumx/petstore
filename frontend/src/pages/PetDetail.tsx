@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import {
   Box,
@@ -36,11 +36,7 @@ export default function PetDetail() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
-  useEffect(() => {
-    fetchPetDetails()
-  }, [id])
-
-  const fetchPetDetails = async () => {
+  const fetchPetDetails = useCallback(async () => {
     if (!id) {
       setError('Pet ID is required')
       setLoading(false)
@@ -61,7 +57,11 @@ export default function PetDetail() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [id])
+
+  useEffect(() => {
+    fetchPetDetails()
+  }, [fetchPetDetails])
 
   const handleBack = () => {
     navigate('/')

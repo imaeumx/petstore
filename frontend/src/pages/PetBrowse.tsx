@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { Box, CircularProgress, Alert } from '@mui/material'
 import { getAllPets, Pet } from '../services/petService'
 import CatalogList from '../components/CatalogList'
@@ -21,12 +21,7 @@ export default function PetBrowse() {
   const [error, setError] = useState<string | null>(null)
   const [selectedType, setSelectedType] = useState<string | null>(null)
 
-  // Fetch pets when selectedType changes
-  useEffect(() => {
-    fetchPets()
-  }, [selectedType])
-
-  const fetchPets = async () => {
+  const fetchPets = useCallback(async () => {
     setLoading(true)
     setError(null)
 
@@ -40,7 +35,12 @@ export default function PetBrowse() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [selectedType])
+
+  // Fetch pets when selectedType changes
+  useEffect(() => {
+    fetchPets()
+  }, [fetchPets])
 
   const handleTypeChange = (type: string | null) => {
     setSelectedType(type)
@@ -61,12 +61,12 @@ export default function PetBrowse() {
             display: 'flex',
             justifyContent: 'center',
             py: 8,
-            border: '1px solid #dbe3ef',
+            border: '1px solid rgba(15, 23, 42, 0.04)',
             borderRadius: 2,
-            backgroundColor: '#ffffff',
+            backgroundColor: 'var(--surface)',
           }}
         >
-          <CircularProgress sx={{ color: '#2563eb' }} />
+          <CircularProgress sx={{ color: 'var(--bg-700)' }} />
         </Box>
       ) : error ? (
         /* Error State */

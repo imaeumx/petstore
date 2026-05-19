@@ -23,14 +23,14 @@ export default function PetCard({ pet }: PetCardProps) {
         height: '100%',
         display: 'flex',
         flexDirection: 'column',
-        border: '1px solid #dbe3ef',
+        border: '1px solid rgba(15, 23, 42, 0.04)',
         borderRadius: 2,
-        backgroundColor: '#ffffff',
-        boxShadow: '0 12px 26px rgba(15, 23, 42, 0.06)',
+        backgroundColor: 'var(--surface)',
+        boxShadow: '0 12px 26px var(--card-shadow)',
         overflow: 'hidden',
         transition: 'box-shadow 0.18s ease, border-color 0.18s ease',
         '&:hover': {
-          borderColor: '#c7d2e3',
+          borderColor: 'rgba(15, 23, 42, 0.06)',
           boxShadow: '0 18px 36px rgba(15, 23, 42, 0.1)',
         },
         cursor: 'pointer',
@@ -59,19 +59,19 @@ export default function PetCard({ pet }: PetCardProps) {
             position: 'absolute',
             top: 12,
             right: 12,
-            color: '#065f46',
-            backgroundColor: '#ecfdf5',
-            border: '1px solid rgba(16, 185, 129, 0.35)',
+            color: '#7a2b3e',
+            backgroundColor: 'rgba(255, 215, 230, 0.95)',
+            border: '1px solid rgba(255, 119, 169, 0.15)',
             fontWeight: 800,
           }}
         />
       </Box>
 
       <CardContent sx={{ flexGrow: 1, p: 2.5, pb: 1.5 }}>
-        <Typography variant="h6" component="div" sx={{ color: '#111827', fontWeight: 900, lineHeight: 1.2 }}>
+        <Typography variant="h6" component="div" sx={{ color: 'var(--text)', fontWeight: 900, lineHeight: 1.2 }}>
           {pet.name}
         </Typography>
-        <Typography variant="body2" sx={{ color: '#2563eb', mt: 0.65, fontWeight: 800 }}>
+        <Typography variant="body2" sx={{ color: 'var(--accent-dark)', mt: 0.65, fontWeight: 800 }}>
           {petType}
         </Typography>
 
@@ -83,7 +83,7 @@ export default function PetCard({ pet }: PetCardProps) {
       </CardContent>
 
       <CardActions sx={{ px: 2.5, pb: 2.5, pt: 0 }}>
-        <Button
+          <Button
           fullWidth
           disableRipple
           endIcon={<ArrowForwardIcon fontSize="small" />}
@@ -91,17 +91,16 @@ export default function PetCard({ pet }: PetCardProps) {
           sx={{
             height: 42,
             justifyContent: 'space-between',
-            color: '#111827',
-            border: '1px solid #e2e8f0',
-            borderRadius: 1.25,
-            backgroundColor: '#f8fafc',
+            color: '#fff',
+            border: 'none',
+            borderRadius: 12,
+            background: 'linear-gradient(90deg, var(--accent) 0%, #ffb3d1 100%)',
             fontWeight: 800,
             textTransform: 'none',
             px: 1.75,
             '&:hover': {
-              color: '#2563eb',
-              borderColor: '#cbd5e1',
-              backgroundColor: '#ffffff',
+              transform: 'translateY(-2px)',
+              boxShadow: '0 10px 30px var(--card-shadow)',
             },
             '&:active': {
               transform: 'none',

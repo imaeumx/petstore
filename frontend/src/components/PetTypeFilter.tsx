@@ -24,10 +24,10 @@ export default function PetTypeFilter({ selectedType, onTypeChange, error }: Pet
         sx={{
           mb: 3,
           p: { xs: 2, md: 3 },
-          border: '1px solid #dbe3ef',
-          borderRadius: 2,
-          background: '#ffffff',
-          boxShadow: '0 10px 28px rgba(15, 23, 42, 0.04)',
+          border: '3px solid rgba(255, 119, 169, 0.75)',
+          borderRadius: 4,
+          background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 235, 243, 0.95) 100%)',
+          boxShadow: '0 14px 36px rgba(203, 71, 130, 0.14)',
         }}
       >
         <Box
@@ -45,14 +45,14 @@ export default function PetTypeFilter({ selectedType, onTypeChange, error }: Pet
               variant="h5"
               component="h2"
               sx={{
-                color: '#111827',
+                color: 'var(--accent-dark)',
                 fontWeight: 900,
                 letterSpacing: 0,
               }}
             >
               Pet Catalog
             </Typography>
-            <Typography variant="body2" sx={{ color: '#64748b', mt: 0.5, fontWeight: 600 }}>
+            <Typography variant="body2" sx={{ color: 'var(--muted)', mt: 0.5, fontWeight: 600 }}>
               Select a category to filter the list.
             </Typography>
           </Box>
@@ -64,9 +64,9 @@ export default function PetTypeFilter({ selectedType, onTypeChange, error }: Pet
             gap: 1,
             flexWrap: 'wrap',
             p: 0.75,
-            border: '1px solid #e2e8f0',
-            borderRadius: 1.5,
-            backgroundColor: '#f8fafc',
+            borderRadius: 3,
+            backgroundColor: 'rgba(255,255,255,0.45)',
+            border: '1px solid rgba(255, 119, 169, 0.18)',
           }}
         >
           {petTypes.map((type) => {
@@ -78,31 +78,24 @@ export default function PetTypeFilter({ selectedType, onTypeChange, error }: Pet
                 disableRipple
                 disableElevation
                 disableFocusRipple
-                variant="outlined"
+                variant={active ? 'contained' : 'outlined'}
                 onClick={() => onTypeChange(type.value)}
                 sx={{
-                  minWidth: { xs: 'calc(50% - 4px)', sm: 92 },
-                  height: 42,
-                  px: 2.5,
-                  borderRadius: 1.25,
+                  minWidth: { xs: 'calc(50% - 4px)', sm: 96 },
+                  height: 44,
+                  px: 3,
+                  borderRadius: 3,
                   textTransform: 'none',
                   fontWeight: 700,
-                  color: active ? '#ffffff' : '#334155',
-                  borderColor: active ? '#2563eb' : 'transparent',
-                  backgroundColor: active ? '#2563eb' : 'transparent',
-                  boxShadow: 'none',
+                  color: active ? '#fff' : 'var(--text)',
+                  borderColor: active ? 'transparent' : 'transparent',
+                  background: active
+                    ? 'linear-gradient(90deg, var(--accent) 0%, #ffb3d1 100%)'
+                    : 'rgba(255,255,255,0.6)',
+                  boxShadow: active ? '0 8px 22px var(--card-shadow)' : 'none',
                   '&:hover': {
-                    borderColor: active ? '#2563eb' : 'transparent',
-                    backgroundColor: active ? '#2563eb' : '#ffffff',
-                    boxShadow: 'none',
-                  },
-                  '&:active': {
-                    transform: 'none',
-                    boxShadow: 'none',
-                    backgroundColor: active ? '#2563eb' : 'transparent',
-                  },
-                  '&:focus': {
-                    boxShadow: 'none',
+                    transform: active ? 'translateY(-2px)' : 'translateY(-1px)',
+                    boxShadow: active ? '0 10px 30px var(--card-shadow)' : '0 6px 18px var(--card-shadow)',
                   },
                 }}
               >
