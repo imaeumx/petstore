@@ -25,7 +25,7 @@ public class PetType {
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    @OneToMany(mappedBy = "petType", fetch = FetchType.LAZY, cascade = CascadeType.NONE)
+    @OneToMany(mappedBy = "petType", fetch = FetchType.LAZY)
     private Set<Pet> pets = new HashSet<>();
 
     @PrePersist
